@@ -1,0 +1,14 @@
+{
+  "ai_suite": {
+    "min_pass_rate": 0.95,
+    "min_quality": 0.75
+  },
+  "budgets": {
+    "latency_p95_ms": 2500,
+    "token_cost_usd": 0.05
+  },
+  "data_quality": {
+    "max_null_rate": 0.05,
+    "drift_alert_threshold": 0.25
+  }
+}

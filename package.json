@@ -1,0 +1,15 @@
+{
+  "name": "mfv-ai-qa-data-quality",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Money Forward Vietnam — AI QA & Data Quality sample automation",
+  "scripts": {
+    "test": "node --import tsx --test tests/api_test_runner.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0",
+    "@types/node": "^22.0.0"
+  }
+}

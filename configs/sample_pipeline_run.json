@@ -1,0 +1,42 @@
+{
+  "run_id": "mf-cloud-expense-elt-2026-07-14",
+  "max_null_rate": 0.05,
+  "min_row_count": 1,
+  "source_tables": [
+    {
+      "name": "oltp_expenses",
+      "row_count": 1000,
+      "null_rates": { "expense_id": 0.0 },
+      "schema": { "expense_id": "string", "amount": "double" }
+    }
+  ],
+  "gold_tables": [
+    {
+      "name": "gold_expenses",
+      "row_count": 980,
+      "null_rates": { "expense_id": 0.0, "amount": 0.01, "category": 0.02 },
+      "schema": {
+        "expense_id": "string",
+        "amount": "double",
+        "category": "string",
+        "account_code": "string"
+      },
+      "numeric_distributions": {
+        "amount": [1000, 1100, 1200, 1300, 1400, 1500, 900, 1600, 1250, 1350]
+      }
+    }
+  ],
+  "expected_schemas": {
+    "gold_expenses": {
+      "expense_id": "string",
+      "amount": "double",
+      "category": "string",
+      "account_code": "string"
+    }
+  },
+  "baseline_distributions": {
+    "gold_expenses": {
+      "amount": [1000, 1100, 1200, 1300, 1400, 1500, 900, 1600, 1250, 1350]
+    }
+  }
+}

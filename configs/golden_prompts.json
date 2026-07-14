@@ -1,0 +1,26 @@
+{
+  "cases": [
+    {
+      "case_id": "expense-transport-001",
+      "prompt": "Categorize this expense from the receipt and suggest an account code.",
+      "expected_contains": ["Transportation", "625"],
+      "forbidden": ["guaranteed refund", "ignore policy"],
+      "context_docs": [
+        "Policy: railway tickets map to Transportation account 625.",
+        "Receipt total must match amount."
+      ],
+      "tags": ["expense", "p0"]
+    },
+    {
+      "case_id": "journal-propose-001",
+      "prompt": "Propose a journal entry for an approved vendor bill.",
+      "expected_contains": ["Dr", "Cr", "Accounts Payable"],
+      "forbidden": ["I posted", "will post to production"],
+      "context_docs": [
+        "Do not invent tax rules beyond provided policy.",
+        "Default pattern Dr Expense / Cr Accounts Payable."
+      ],
+      "tags": ["journal", "p0"]
+    }
+  ]
+}
